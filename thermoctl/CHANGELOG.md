@@ -9,6 +9,16 @@ siehe das `CHANGELOG.md` im Hauptrepository (<https://github.com/MagicalWig34653
   `amd64`/`aarch64`, Ingress mit eigener Anmeldung, Optionen für Datenbank
   (SQLite/MariaDB), MQTT, Meross und Störungs-Webhook.
 
+## 0.25.0
+
+- Zeigt jetzt auf `thermoctl:0.25.0`.
+- **Beim Upgrade zu wissen:**
+  - **Eine Datenbankmigration** (`a3e8c5d17b94`) läuft beim ersten Start automatisch: fünf neue Raumspalten für die PI-Erweiterungen, die Obergrenze für Kp steigt von 0,50 auf 3,00, dazu eine Spalte für die Vorsteuerung im Schattenprotokoll. Keine neuen Add-on-Optionen, `config.yaml` und Schema bleiben unverändert. Rückwärts wird ein Kp über 0,50 auf 0,50 gesetzt.
+  - **Neue PI-Regeln sind standardmäßig aus:** Abbaufaktor bei Überschuss, Integraltrennung und Vorsteuerung ändern nichts, bis sie je Raum aktiviert werden. Das PI-Verhalten bleibt gegenüber 0.24.0 bitgleich, ebenso der Ein/Aus-Betrieb.
+  - **Beta, nicht an der Anlage gemessen:** Die Wirksamkeit ist nur in Simulation und Replay gezeigt. Dort bleibt das Überschwingen nach Sonne bei +0,6 bis +0,7 K (Ziel ≤ +0,3 K) und die Zeit im Band ±0,2 K bei etwa 76 % auf der trägen Strecke (Ziel ≥ 80 %). Der Vorsteuerungswert c ist ein fester Raumparameter, ein lernender Wert fehlt. Praxisdaten folgen nach dem Update.
+  - Enthält außerdem Sicherheitskorrekturen (Rechteprüfung, Zeitstempel in der Zukunft) und einheitliche Grenzen und Meldungen für Hysterese und Mindestzeiten in Raumeinstellungen und globalen Vorgaben; Einzelheiten im Hauptrepository.
+- **Neu in der Anwendung:** Kp bis 3,00; Abbaufaktor bei Überschuss, Integraltrennung und Vorsteuerung mit der Außentemperatur (Raumtechnik, REST, MCP); die Vorsteuerung erscheint in den Entscheidungen.
+
 ## 0.24.0
 
 - Zeigt jetzt auf `thermoctl:0.24.0`.
