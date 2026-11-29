@@ -9,6 +9,16 @@ siehe das `CHANGELOG.md` im Hauptrepository (<https://github.com/MagicalWig34653
   `amd64`/`aarch64`, Ingress mit eigener Anmeldung, Optionen für Datenbank
   (SQLite/MariaDB), MQTT, Meross und Störungs-Webhook.
 
+## 0.26.0
+
+- Zeigt jetzt auf `thermoctl:0.26.0`.
+- **Beim Upgrade zu wissen:**
+  - **Vorher prüfen, wo die Fenster-Erkennung per Temperatursturz eingeschaltet ist** (je Raum, Vorgabe: aus). Sie rechnet neu, und wo sie an ist, **kann sie jetzt die Heizung dieses Raums abschalten**; die frühere Fassung hat an der Anlage nie ausgelöst. Nicht an einer echten Anlage abgenommen. Eine Erkennung ohne Wirkung auf die Heizung gibt es noch nicht.
+  - **Vier Datenbankmigrationen** (`b5d1f8a3c264`, `c7e2a9f4d813`, `e3b7c1d9a452`, `a4d9c7e2b815`) laufen beim ersten Start automatisch; vorher sichern. Beim ersten Start kann es bei großem Protokoll etwas länger dauern. Eine Sturzschwelle, die noch auf 1,5 K steht, wird auf 0,8 K umgestellt. Keine neuen Add-on-Optionen, `config.yaml` bleibt bis auf die Version unverändert.
+  - **Das Abbild ist größer:** Es enthält jetzt Node 22 für die Matter-Bridge.
+  - **Matter-Bridge: im Add-on nicht vorgesehen.** Sie ist experimentell und standardmäßig aus. Dem Add-on fehlen Optionen, Host-Netz und der Matter-Port 5540; Apple Home oder Google Home würden sie nicht finden. Nicht über `env` einschalten.
+- **Neu in der Anwendung:** befristete Übersteuerung über MQTT; I-Anteil anzeigen, zurücksetzen und setzen; Verlauf mit Standardraum; Schaltprotokoll am Handy. Behoben: Anmeldedrosselung, gleichzeitige Verwaltung, Zeitumstellung, Übersteuerungen, mobile Navigation. Einzelheiten im Hauptrepository.
+
 ## 0.25.0
 
 - Zeigt jetzt auf `thermoctl:0.25.0`.

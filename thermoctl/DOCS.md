@@ -178,6 +178,9 @@ Meldung im Protokoll, die das betroffene Feld nennt. Die Einstellungen im Einzel
 - Der MCP-Server im **stdio**-Betrieb läuft nicht als Teil dieses Add-ons, sondern
   außerhalb (dafür das Feld `mcp_token`). Der **HTTP**-Betrieb ist im Add-on möglich,
   siehe „MCP-Server über HTTP“.
+- Die experimentelle **Matter-Bridge** steckt im Abbild, ist im Add-on aber nicht
+  vorgesehen: keine eigenen Optionen, kein Host-Netz, Matter-Port 5540 nicht freigegeben.
+  Apple Home oder Google Home würden sie nicht finden; nicht über `env` einschalten.
 
 ## Support
 
