@@ -80,6 +80,23 @@ bestehende Gruppe erhält es beim Upgrade automatisch.
    Erst wenn Sie zufrieden sind: Trockenlauf in der Konfiguration abschalten und das
    Add-on **neu starten** — erst der Neustart schaltet scharf.
 
+## Netzwerk ab 0.27.0
+
+Das Add-on verwendet das Host-Netz für mDNS und IPv6, **auch bei ausgeschalteter
+Matter-Bridge**. Ingress über die Home-Assistant-Seitenleiste bleibt verfügbar.
+Mit den Vorgaben ist Port **8000** auf allen IPv4-Adressen des Home-Assistant-Hosts
+erreichbar. Im MCP-Portmodus gilt das auch für `mcp_port` (Vorgabe 8001). Die
+bisherige Einstellung unter *Konfiguration → Netzwerk* zum Ändern oder Abschalten
+der Portfreigabe entfällt. **Ist Port 8000 bereits belegt, startet das Add-on
+nicht erfolgreich und thermoctl regelt die Heizung nicht.** Prüfen Sie den Port
+vor dem Upgrade.
+
+Ein eigener Reverse Proxy muss die Adresse des Home-Assistant-Hosts als Ziel
+nutzen. Der bisherige interne Name des thermoctl-Add-ons ist dafür ungeeignet.
+Die direkte Verbindung zum Add-on verwendet unverschlüsseltes HTTP. Die Anmeldung
+von thermoctl bleibt Pflicht. Die Sicherheitsbewertung in Home Assistant sinkt
+durch das Host-Netz. [Sicherheitsbewertung von Home Assistant](https://contributors.home-assistant.io/apps/reference/security-rating/)
+
 ## Konfiguration
 
 ### Datenbank
@@ -101,6 +118,38 @@ für thermoctl ein, nicht Ihren allgemeinen Home-Assistant-Zugang.
 Dieses Add-on übernimmt die Zugangsdaten eines im selben Home Assistant laufenden
 MQTT-Broker-Add-ons derzeit **nicht automatisch** — tragen Sie Host, Port, Benutzername
 und Passwort selbst ein, auch wenn Sie bereits ein MQTT-Add-on installiert haben.
+Für das offizielle Mosquitto-Add-on bleibt `core-mosquitto` als Brokername nutzbar.
+
+### Matter-Bridge (experimentell)
+
+1. Schalten Sie `mqtt_enabled` ein, tragen Sie die Broker-Daten ein und legen Sie
+   mindestens eine Zone in thermoctl an.
+2. Aktivieren Sie `matter_bridge` (Vorgabe aus) und starten Sie das Add-on neu.
+3. Lesen Sie den **Matter-Kopplungscode** im Add-on-Protokoll. Die Bridge schreibt ihn
+   nur beim ersten Start mit neuem Matter-Speicher. Fügen Sie das Gerät mit diesem
+   Code in Apple Home hinzu und wählen Sie bei der Zertifizierungswarnung
+   **„Trotzdem hinzufügen“**.
+
+Die Bridge stellt standardmäßig alle Zonen als Thermostate bereit. Starten Sie das
+Add-on nach Änderungen an den Zonen neu. Gekoppelte Controller können Sollwerte
+befristet übersteuern und zwischen **Aus** und **Heizen** wechseln. Heizen setzt
+die Betriebsart wieder auf Automatik. Das Sollwertrad ändert die im Zeitplan
+hinterlegten Temperaturen nicht.
+
+Matter braucht IPv6 und mDNS (UDP **5353**). Bridge und Controller müssen sich im
+selben Netz bzw. VLAN befinden. Matter verwendet **5540** über TCP und UDP.
+Ist der Port schon durch einen anderen Matter-Dienst belegt, wählen Sie mit
+`matter_port` einen freien Port.
+
+Die Bridge läuft im selben Container und unter demselben Benutzer wie thermoctl.
+Ein kompromittierter Bridge-Prozess könnte deshalb `/data` lesen. Standardmäßig
+verwendet die Bridge den MQTT-Zugang von thermoctl. Für einen eigenen Zugang setzen
+Sie `MATTER_BRIDGE_MQTT_USERNAME` und `MATTER_BRIDGE_MQTT_PASSWORD` im freien Feld
+`env`. Der Ordner `/data/matter-bridge` enthält die Kopplungsschlüssel und gehört
+zum Add-on-Backup. Bei der Deinstallation wird er gelöscht.
+
+Die Bridge verwendet eine Matter-Test-Hersteller-ID. Sie ist nicht zertifiziert
+und wurde bisher mit keinem echten Apple-Home-System geprüft.
 
 ### Meross (Steckdosen als Ventile)
 
@@ -137,8 +186,8 @@ erfolgt per Bearer-Token (unter `/tokens`) oder per OAuth. Die Felder:
 | `mcp_public_url` | öffentliche Adresse des MCP-Ports, Pflicht bei `port`; bei `path` optional |
 
 **Wichtig: Ingress taugt dafür nicht.** Ingress verlangt eine Home-Assistant-Anmeldung, die
-ein externer MCP-Client nicht leisten kann. Der Zugang geht über die direkt
-veröffentlichten Ports, mit einem eigenen Reverse Proxy, der TLS beendet. Die
+ein externer MCP-Client nicht leisten kann. Der Zugang geht über die Ports am
+Home-Assistant-Host, mit einem eigenen Reverse Proxy, der TLS beendet. Die
 eingetragenen Adressen müssen die **öffentlichen** (`https`) sein, unter denen der Proxy
 antwortet; `http` ist nur für `localhost` zulässig. Der Proxy muss den `Host`-Header
 unverändert weitergeben und die Pfade unter `/.well-known/` durchlassen.
@@ -159,11 +208,8 @@ Der MCP-Endpunkt ist dann `<public_url><mcp_path>`.
 - `public_url`: `https://<adresse-unter-der-die-weboberfläche-öffentlich-erreichbar-ist>`
 - `mcp_public_url`: `https://<öffentliche-adresse-des-mcp-ports>`
 
-Zusätzlich den Port `8001` unter „Add-on → Konfiguration → Netzwerk“ freigeben; er ist
-standardmäßig nicht veröffentlicht. **Der Container-Port dort muss zu `mcp_port`
-passen:** Wer einen anderen Wert in `mcp_port` einträgt, braucht auch eine andere
-Port-Zuordnung, sonst erreicht niemand den Dienst. Die Zustimmungsseite von OAuth bleibt
-in der Weboberfläche (`public_url`).
+Der Prozess lauscht direkt am Host auf `mcp_port`. Die Zustimmungsseite von OAuth
+bleibt in der Weboberfläche (`public_url`).
 
 Eine unvollständige oder unzulässige Angabe verhindert den Start des Add-ons mit einer
 Meldung im Protokoll, die das betroffene Feld nennt. Die Einstellungen im Einzelnen:
@@ -178,9 +224,6 @@ Meldung im Protokoll, die das betroffene Feld nennt. Die Einstellungen im Einzel
 - Der MCP-Server im **stdio**-Betrieb läuft nicht als Teil dieses Add-ons, sondern
   außerhalb (dafür das Feld `mcp_token`). Der **HTTP**-Betrieb ist im Add-on möglich,
   siehe „MCP-Server über HTTP“.
-- Die experimentelle **Matter-Bridge** steckt im Abbild, ist im Add-on aber nicht
-  vorgesehen: keine eigenen Optionen, kein Host-Netz, Matter-Port 5540 nicht freigegeben.
-  Apple Home oder Google Home würden sie nicht finden; nicht über `env` einschalten.
 
 ## Support
 

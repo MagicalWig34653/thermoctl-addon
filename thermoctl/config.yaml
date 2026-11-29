@@ -1,6 +1,6 @@
 ---
 name: thermoctl
-version: "0.26.0"
+version: "0.27.0"
 slug: thermoctl
 description: >-
   Sensorbasierte Heizungssteuerung mit Zeitplänen, eigener Anmeldung, REST-API
@@ -26,28 +26,10 @@ init: false
 # Eigene Anmeldung: thermoctl hat eine eigene Benutzerverwaltung, unabhaengig von der
 # Home-Assistant-Anmeldung. Siehe DOCS.md -- Ingress ersetzt sie nicht, man meldet sich
 # zweimal an.
-# Zusaetzlich zum Ingress ein offener Port, damit ein Reverse Proxy direkt auf
-# thermoctl zeigen kann. Der Wert ist die Vorgabe; in Home Assistant laesst er sich
-# unter "Add-on -> Konfiguration -> Netzwerk" aendern oder auf leer setzen, dann wird
-# nichts veroeffentlicht und es bleibt beim Ingress.
-#
-# Wer diesen Weg benutzt, geht an der Anmeldung von Home Assistant vorbei. Es bleibt
-# die eigene Anmeldung von thermoctl -- die ist Pflicht -- aber die Verbindung ist
-# unverschluesseltes HTTP, solange kein Proxy davor TLS beendet.
-#
-# Zweiter, optionaler Port fuer den MCP-Server ueber HTTP. "null" heisst: standardmaessig
-# NICHT veroeffentlicht; in Home Assistant unter "Add-on -> Konfiguration -> Netzwerk"
-# freigebbar. Er tut nur etwas, wenn das Feld "mcp_mode" auf "port" steht; sonst lauscht
-# dahinter niemand. Der Container-Port muss zu "mcp_port" passen (Vorgabe 8001) -- ein
-# anderer Wert dort braucht auch eine andere Port-Zuordnung unter "Netzwerk". Auch hier
-# gilt: unverschluesseltes HTTP, TLS beendet ein Proxy davor. Ingress ersetzt ihn nicht --
-# externe MCP-Clients kommen dort nicht durch.
-ports:
-  8000/tcp: 8000
-  8001/tcp: null
-ports_description:
-  8000/tcp: Direkter Zugang, etwa fuer einen Reverse Proxy -- geht an Ingress vorbei
-  8001/tcp: Optional, MCP-Server ueber HTTP (nur mit mcp_mode "port"; muss zu mcp_port passen)
+# Matter braucht mDNS und IPv6 im Host-Netz. Der Supervisor schaltet das
+# Netzwerk nur für das ganze Add-on, also gilt es auch bei ausgeschalteter Bridge.
+# Web (8000) und im MCP-Portmodus mcp_port lauschen direkt am Host. Ingress bleibt.
+host_network: true
 
 ingress: true
 # Der Port, auf dem thermoctl im Container lauscht (Settings.bind_port, Vorgabe 8000).
@@ -84,7 +66,7 @@ services:
 #
 # Abgeleitet aus .env.example und thermoctl/config.py im Anwendungsprojekt, keine
 # erfundenen Felder. THERMOCTL_BIND_HOST/_PORT und _SECURE_COOKIES fehlen bewusst:
-# Bind-Adresse und Port sind Container-Interna hinter Ingress. THERMOCTL_ROOT_PATH
+# Ingress erwartet die Vorgabe für den Web-Port. THERMOCTL_ROOT_PATH
 # ebenfalls -- den Ingress-Pfad ermittelt der Start selbst beim Supervisor.
 # -----------------------------------------------------------------------------------
 options:
@@ -97,6 +79,7 @@ options:
   mqtt_client_id: thermoctl
   mqtt_base_topic: zigbee2mqtt
   mqtt_prefix: thermoctl
+  matter_bridge: false
   mcp_mode: "off"
   mcp_port: 8001
 
@@ -131,6 +114,11 @@ schema:
   mqtt_base_topic: "str?"
   mqtt_prefix: "str?"
 
+  # Experimentelle Matter-Bridge. MQTT und mindestens eine Zone vorausgesetzt.
+  # Ohne matter_port verwendet die Bridge 5540.
+  matter_bridge: "bool"
+  matter_port: "port?"
+
   # THERMOCTL_MEROSS_*. Ohne diese Angaben meldet sich der Adapter als "nicht
   # konfiguriert" und tut nichts.
   meross_email: "str?"
@@ -150,8 +138,8 @@ schema:
   # MCP-Server ueber HTTP. "off" ist die Vorgabe; dann aendert sich nichts und die
   # uebrigen vier Felder bleiben ohne Wirkung. "path" haengt den Endpunkt unter einem
   # Pfad (mcp_path, Vorgabe /mcp) an die Weboberflaeche und braucht public_url; "port"
-  # startet einen zweiten Prozess auf mcp_port und braucht public_url, mcp_public_url
-  # und den veroeffentlichten Port 8001 (siehe "ports"). Alle Adressen sind die
+  # startet einen zweiten Prozess direkt am Host auf mcp_port (Vorgabe 8001).
+  # Dazu braucht es public_url und mcp_public_url. Alle Adressen sind die
   # OEFFENTLICHEN, mit https -- ausser localhost; nicht die Ingress-Adresse. Eine
   # unvollstaendige Angabe verhindert den Start mit einer Meldung, die das Feld nennt.
   # Die Felder sind flach und optional ("?"), damit sie beim Speichern nicht fehlen

@@ -9,6 +9,18 @@ siehe das `CHANGELOG.md` im Hauptrepository (<https://github.com/MagicalWig34653
   `amd64`/`aarch64`, Ingress mit eigener Anmeldung, Optionen für Datenbank
   (SQLite/MariaDB), MQTT, Meross und Störungs-Webhook.
 
+## 0.27.0
+
+- Verweist auf `thermoctl:0.27.0`. Die experimentelle Matter-Bridge lässt sich
+  mit `matter_bridge` aktivieren (Vorgabe aus). Bei aktiviertem MQTT werden alle
+  thermoctl-Zonen beim Start übernommen. Optional ist `matter_port` wählbar.
+- **Auch bei ausgeschalteter Bridge gilt das Host-Netz.** Port 8000 und im
+  MCP-Portmodus `mcp_port` sind direkt am Host erreichbar. Die bisherige
+  Netzwerkeinstellung zur Portfreigabe entfällt. Port 8000 muss frei sein, damit
+  das Add-on starten und die Heizung regeln kann. Reverse Proxys verwenden die
+  Host-Adresse. Der direkte Zugang bleibt HTTP, Ingress ist weiterhin verfügbar.
+  Die Sicherheitsbewertung sinkt. Details und Kopplung in `DOCS.md`.
+
 ## 0.26.0
 
 - Zeigt jetzt auf `thermoctl:0.26.0`.

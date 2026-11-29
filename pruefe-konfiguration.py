@@ -60,9 +60,24 @@ def pruefe_ingress(geladen: dict) -> list[str]:
     return []
 
 
+def pruefe_matter(geladen: dict) -> list[str]:
+    probleme: list[str] = []
+    if geladen.get("host_network") is not True:
+        probleme.append("Matter braucht host_network: true")
+    if "ports" in geladen or "ports_description" in geladen:
+        probleme.append("ports und ports_description sind im Host-Netz wirkungslos")
+    if geladen["options"].get("matter_bridge") is not False:
+        probleme.append("matter_bridge muss standardmäßig ausgeschaltet sein (false)")
+    if geladen["schema"].get("matter_bridge") != "bool":
+        probleme.append("matter_bridge braucht das Schema bool")
+    if geladen["schema"].get("matter_port") != "port?" or "matter_port" in geladen["options"]:
+        probleme.append("matter_port muss ein optionales Port-Feld ohne Vorgabe sein (port?)")
+    return probleme
+
+
 def main() -> int:
     geladen = yaml.safe_load(KONFIGURATION.read_text(encoding="utf-8"))
-    probleme = pruefe(geladen["schema"], geladen["options"]) + pruefe_ingress(geladen)
+    probleme = pruefe(geladen["schema"], geladen["options"]) + pruefe_ingress(geladen) + pruefe_matter(geladen)
     for zeile in probleme:
         print(zeile)
     if not probleme:
