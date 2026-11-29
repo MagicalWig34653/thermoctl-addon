@@ -145,7 +145,9 @@ Die Bridge läuft im selben Container und unter demselben Benutzer wie thermoctl
 Ein kompromittierter Bridge-Prozess könnte deshalb `/data` lesen. Standardmäßig
 verwendet die Bridge den MQTT-Zugang von thermoctl. Für einen eigenen Zugang setzen
 Sie `MATTER_BRIDGE_MQTT_USERNAME` und `MATTER_BRIDGE_MQTT_PASSWORD` im freien Feld
-`env`. Der Ordner `/data/matter-bridge` enthält die Kopplungsschlüssel und gehört
+`env`. Wer dort eine eigene `MATTER_BRIDGE_CONFIG` angibt, trägt Broker und Zonen in
+dieser Datei selbst ein: Das Add-on leitet dann beides nicht ab, `matter_port` gilt
+weiterhin. Der Ordner `/data/matter-bridge` enthält die Kopplungsschlüssel und gehört
 zum Add-on-Backup. Bei der Deinstallation wird er gelöscht.
 
 Die Bridge verwendet eine Matter-Test-Hersteller-ID. Sie ist nicht zertifiziert
