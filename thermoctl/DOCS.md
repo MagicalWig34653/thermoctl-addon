@@ -125,10 +125,15 @@ Für das offizielle Mosquitto-Add-on bleibt `core-mosquitto` als Brokername nutz
 1. Schalten Sie `mqtt_enabled` ein, tragen Sie die Broker-Daten ein und legen Sie
    mindestens eine Zone in thermoctl an.
 2. Aktivieren Sie `matter_bridge` (Vorgabe aus) und starten Sie das Add-on neu.
-3. Lesen Sie den **Matter-Kopplungscode** im Add-on-Protokoll. Die Bridge schreibt ihn
-   nur beim ersten Start mit neuem Matter-Speicher. Fügen Sie das Gerät mit diesem
-   Code in Apple Home hinzu und wählen Sie bei der Zertifizierungswarnung
-   **„Trotzdem hinzufügen“**.
+3. Öffnen Sie in thermoctl **System & Betrieb → Verbindungen**. Dort stehen der
+   **QR-Code** und der **Kopplungscode** samt Anleitung (ab 0.28.0; nur für Konten,
+   die Einstellungen verwalten dürfen). Scannen Sie den Code in Apple Home und wählen
+   Sie bei der Zertifizierungswarnung **„Trotzdem hinzufügen“**. Beim ersten Start
+   steht der Code zusätzlich genau einmal im Add-on-Protokoll.
+4. Für ein weiteres System (etwa Home Assistant oder Google Home) wählen Sie auf
+   derselben Seite **„Weiteres System koppeln“**: Das öffnet für 15 Minuten ein
+   Kopplungsfenster mit eigenem Code. Dort lassen sich gekoppelte Systeme auch einzeln
+   entfernen oder alle zurücksetzen.
 
 Die Bridge stellt standardmäßig alle Zonen als Thermostate bereit. Starten Sie das
 Add-on nach Änderungen an den Zonen neu. Gekoppelte Controller können Sollwerte

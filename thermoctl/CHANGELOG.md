@@ -9,6 +9,18 @@ siehe das `CHANGELOG.md` im Hauptrepository (<https://github.com/MagicalWig34653
   `amd64`/`aarch64`, Ingress mit eigener Anmeldung, Optionen für Datenbank
   (SQLite/MariaDB), MQTT, Meross und Störungs-Webhook.
 
+## 0.28.0
+
+- Verweist auf `thermoctl:0.28.0`. Neu in der Anwendung: Unter **System & Betrieb →
+  Verbindungen** zeigt die Weboberfläche die Matter-Bridge mit Status, **QR-Code und
+  Kopplungscode** und einer Anleitung. Mehrere Smart-Home-Systeme lassen sich
+  nacheinander koppeln („Weiteres System koppeln“, 15-Minuten-Fenster mit eigenem Code),
+  einzeln entfernen oder alle zurücksetzen.
+- **Beim Upgrade zu wissen:** Keine neuen Optionen, keine Datenbankmigration. Ein- und
+  ausgeschaltet wird die Bridge weiter mit `matter_bridge`. Den Code muss niemand mehr im
+  Protokoll suchen; er steht dort weiterhin genau einmal beim ersten Start. Wer schon
+  gekoppelt hat, muss nichts tun.
+
 ## 0.27.0
 
 - Verweist auf `thermoctl:0.27.0`. Die experimentelle Matter-Bridge lässt sich
