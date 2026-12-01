@@ -135,7 +135,14 @@ Für das offizielle Mosquitto-Add-on bleibt `core-mosquitto` als Brokername nutz
    Kopplungsfenster mit eigenem Code. Dort lassen sich gekoppelte Systeme auch einzeln
    entfernen oder alle zurücksetzen.
 
-Die Bridge stellt standardmäßig alle Zonen als Thermostate bereit. Starten Sie das
+Die Bridge stellt standardmäßig alle Zonen als Thermostate bereit, dazu ab 0.29.0 die
+Außentemperatur und für Räume mit Temperatursturz-Erkennung ohne echten Kontakt einen
+virtuellen Fensterkontakt. Unter **System & Betrieb → Verbindungen → Matter** wählen Sie
+für alle Räume und je Raum, welche Funktionen erscheinen (auch Raumtemperatur, Boost,
+Sensorstörung, Fensteralarm und „Regelung unscharf“); die Wahl wirkt ohne Neustart und
+ohne neues Koppeln. thermoctl veröffentlicht sie auf `<präfix>/matter/config` — prüft Ihr
+Broker Zugriffsrechte, muss thermoctl dorthin schreiben und die Bridge es lesen dürfen.
+Starten Sie das
 Add-on nach Änderungen an den Zonen neu. Gekoppelte Controller können Sollwerte
 befristet übersteuern und zwischen **Aus** und **Heizen** wechseln. Heizen setzt
 die Betriebsart wieder auf Automatik. Das Sollwertrad ändert die im Zeitplan
@@ -154,6 +161,11 @@ Sie `MATTER_BRIDGE_MQTT_USERNAME` und `MATTER_BRIDGE_MQTT_PASSWORD` im freien Fe
 dieser Datei selbst ein: Das Add-on leitet dann beides nicht ab, `matter_port` gilt
 weiterhin. Der Ordner `/data/matter-bridge` enthält die Kopplungsschlüssel und gehört
 zum Add-on-Backup. Bei der Deinstallation wird er gelöscht.
+
+**Bekannter Fehler (seit 0.27.0, noch nicht behoben):** Mit SQLite bekommt ein neuer Raum
+die Nummer des zuvor gelöschten Raums mit der höchsten Nummer. Dessen Matter-Geräte und
+Apple-Home-Automationen wirken dann auf den neuen Raum. Entfernen Sie nach dem Löschen
+eines Raums seine Automationen in Apple Home, bevor Sie einen neuen Raum anlegen.
 
 Die Bridge verwendet eine Matter-Test-Hersteller-ID. Sie ist nicht zertifiziert
 und wurde bisher mit keinem echten Apple-Home-System geprüft.

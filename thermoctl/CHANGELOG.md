@@ -9,6 +9,38 @@ siehe das `CHANGELOG.md` im Hauptrepository (<https://github.com/MagicalWig34653
   `amd64`/`aarch64`, Ingress mit eigener Anmeldung, Optionen für Datenbank
   (SQLite/MariaDB), MQTT, Meross und Störungs-Webhook.
 
+## 0.29.0
+
+- Verweist auf `thermoctl:0.29.0`. Neu in der Anwendung: Die Matter-Bridge kann neben den
+  Thermostaten einen virtuellen Fensterkontakt, Raum- und Außentemperatur, Boost,
+  Sensorstörung, Fensteralarm und „Regelung unscharf“ anbieten; unter **System & Betrieb →
+  Verbindungen → Matter** ist für alle Räume und je Raum wählbar, was erscheint. Ein
+  erkannter Temperatursturz erscheint sofort als offenes Fenster. Bridge und Geräte melden
+  Hersteller, Modell, Seriennummer und Version. Behoben: Matter „Heizen“ direkt nach „Aus“
+  wurde verworfen; der Container konnte hängen, wenn Web- und MCP-Dienst gleichzeitig endeten.
+- **Bekannter Fehler seit 0.27.0 (wird in einer Folgeversion behoben):** Mit SQLite (der
+  Voreinstellung) bekommt ein neu angelegter Raum dieselbe Nummer wie der zuvor gelöschte Raum
+  mit der höchsten Nummer. Matter-Geräte und Apple-Home-Automationen des gelöschten Raums
+  wirken dann auf den neuen Raum und können ihn zum Beispiel auf „Aus“ schalten; der
+  Frostschutz bleibt wirksam. Bis zur Behebung: nach dem Löschen eines Raums die Automationen
+  des alten Raums in Apple Home entfernen, bevor ein neuer Raum angelegt wird.
+- **Beim Upgrade zu wissen:**
+  - Zwei Datenbankmigrationen laufen beim ersten Start. Eine bisherige Höchstdauer der
+    Fenster-Erkennung von 90 Minuten oder höchstens 60 Minuten wird 120; laufende
+    Temperatursturz-Episoden beginnen neu. Ein dadurch endender Fensteralarm wird im ersten
+    Regelzyklus als Entwarnung gemeldet. Sind Außentemperatur oder Fensterkontakt dann
+    unbekannt, kann der Alarm per MQTT und Matter auf „an“ stehen bleiben, bis ein späterer
+    Fensteralarm endet.
+  - **Ein Temperatursturz schaltet die Heizung nicht mehr sofort ab,** sondern erst nach der
+    einstellbaren Abschaltverzögerung (ab Werk 60 Minuten).
+  - Fensterkontakt und Außentemperatur erscheinen ab Werk in Apple Home; ausgeblendete Geräte
+    verschwinden dort, die Raumzuordnung muss danach eventuell neu gesetzt werden. Bestehende
+    Kopplungen bleiben erhalten.
+  - Broker mit Zugriffsregeln: thermoctl muss `<präfix>/matter/config` schreiben, die Bridge
+    es lesen dürfen.
+  - Keine neuen Add-on-Optionen. Mit echtem Apple Home, Home Assistant und Google Home nicht
+    geprüft.
+
 ## 0.28.0
 
 - Verweist auf `thermoctl:0.28.0`. Neu in der Anwendung: Unter **System & Betrieb →
