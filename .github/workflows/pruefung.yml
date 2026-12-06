@@ -1,0 +1,24 @@
+name: Prüfung
+
+# Der Supervisor lehnt das Speichern der Add-on-Konfiguration an Regeln ab, die man der
+# config.yaml mit bloßem Auge nicht ansieht (pruefe-konfiguration.py). Diese Prüfung läuft
+# bei jedem Pull-Request und Push, auch bei dem, den thermoctl bei einer Freigabe öffnet.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  konfiguration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install pyyaml
+      - run: python3 pruefe-konfiguration.py
