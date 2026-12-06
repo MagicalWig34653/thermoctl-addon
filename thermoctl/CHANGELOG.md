@@ -9,6 +9,23 @@ siehe das `CHANGELOG.md` im Hauptrepository (<https://github.com/MagicalWig34653
   `amd64`/`aarch64`, Ingress mit eigener Anmeldung, Optionen für Datenbank
   (SQLite/MariaDB), MQTT, Meross und Störungs-Webhook.
 
+## 0.30.0
+
+- Verweist auf `thermoctl:0.30.0`. Neu in der Anwendung: externe Zigbee2MQTT-Quelle anbindbar,
+  lokaler Gesundheitszustand `GET /api/v1/health` (Leserecht `health.read`), Datenpunkt sichern
+  und gezielt wiederherstellen, Stellprobe aus der Ferne (ein Ausgang höchstens 5 Minuten),
+  `thermoctl-mcp` für Mieter mit Vorauswahl und Widerruf beim Sperren, Kiosk-Dashboard mit
+  Status in Klartext. Verbessert: gleiche Statuswörter auf Raumkarte und Kiosk, Räume-Liste und
+  Zigbee-Netzkarte, Bedienung am Handy.
+- Behoben: **Der Raum-Nummern-Fehler aus 0.27.0 (siehe Warnhinweis unter 0.29.0) ist behoben** –
+  Raum-IDs werden nicht mehr wiederverwendet, Matter-Endpunkte gelöschter Räume werden entfernt.
+  Außerdem: bestätigter Fensteralarm bleibt über Messlücken erhalten; ein externes „Aus“ beendet
+  die Heizfrist; SONOFF SNZB-02UL richtig angedockt; stumme MariaDB beim Datenpunkt endet mit
+  Fehler statt zu hängen.
+- Keine neuen Add-on-Optionen, Ports oder Rechte. Die neuen Einstellungen der Anwendung
+  (externe Zigbee2MQTT-Quelle, Gateway-Gesundheitsprüfung) lassen sich bei Bedarf über das
+  freie Feld `env` setzen.
+
 ## 0.29.0
 
 - Verweist auf `thermoctl:0.29.0`. Neu in der Anwendung: Die Matter-Bridge kann neben den
