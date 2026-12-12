@@ -9,6 +9,83 @@ siehe das `CHANGELOG.md` im Hauptrepository (<https://github.com/MagicalWig34653
   `amd64`/`aarch64`, Ingress mit eigener Anmeldung, Optionen für Datenbank
   (SQLite/MariaDB), MQTT, Meross und Störungs-Webhook.
 
+## 0.33.0
+
+- Verweist auf `thermoctl:0.33.0`. Neu in der Anwendung:
+
+  - **Verlauf, Hilfe an „Geplanter Sollwert“:** Das „?“ erklärt den Wert jetzt auch bei Übersteuerung, Urlaub
+    und „Aus“ richtig. In der Wohnungssicht heißt die Hilfe wie der Wert daneben („Zielwert“). Passen die
+    Datenreihen nicht ins Fenster, führt „Weitere Datenreihen“ zu den übrigen.
+  - **Regelvorgaben: „Erneut versuchen“ funktioniert wieder:** Schlug das Laden fehl, erschien das Formular
+    nach dem erneuten Versuch gar nicht. Sonnenabsenkung, Außenfühler und Meldungen waren nicht betroffen.
+  - **Kiosk ohne Verbindung:** Bei einer laufenden Übersteuerung steht der Tag jetzt immer dabei, damit ein
+    stehengebliebener Stand von gestern nicht wie heute aussieht.
+  - **Kiosk, Raumdialog ohne Verbindung:** Auch der geöffnete Raum zeigt jetzt „Keine Verbindung“ und sperrt das
+    Bedienen. Hat der Ausfall vor heute begonnen, steht der Tag dabei.
+  - **Handy: nichts springt mehr beim Laden (U34):** Auf den 11 Seiten, die am Handy über CLS 0,1 lagen, sind es
+    jetzt weniger als 0,06. Die Fußzeile erscheint erst nach dem Laden, der Verlauf reserviert Platz fürs Diagramm.
+  - **Schalter „Aus“ im hellen Modus erkennbar (U24):** Die ausgeschaltete Spur ist deutlich grau; im
+    Kiosk-Dialog steht „Aus“ bzw. „Ein“ daneben.
+  - **Verlauf, „Geplanter Sollwert“:** Die Datenreihe nennt alle Quellen statt nur den Wochenplan.
+  - **Beim Upgrade:** Eine leere Markierungsmigration kennzeichnet diese Freigabe; am Schema ändert sich nichts.
+
+- Keine neuen Add-on-Optionen, Ports oder Rechte. Upgrade-Hinweis: Die Datenbank bekommt beim
+  Start nur eine leere Markierungsmigration, am Schema ändert sich nichts. Vor dem Update ein
+  Add-on-Backup anlegen.
+
+## 0.32.0
+
+- Verweist auf `thermoctl:0.32.0`. Neu in der Anwendung:
+
+  - **Panel und Kiosk in „Aus“ und Notbetrieb, Verhalten ändert sich:** Ein Raum in „Aus“ oder im Notbetrieb
+    nimmt von außen (Kiosk, Wandgerät, MQTT) keinen Sollwert, keinen Boost und keine Modus-Temperatur mehr an;
+    der Kiosk sagt, warum.
+  - **Anmeldung und Raumseite:** Nach einem falschen Passwort steht der Cursor wieder im Passwortfeld. Die
+    Raumseite hat schon beim Laden eine Überschrift, und das Menü markiert dort nicht mehr die Startseite.
+  - **Fehler und Laden in Alltagssprache:** Unlesbare Antworten und Startfehler heißen nicht mehr wie
+    Technikmeldungen, die Geräte-Seiten bieten „Erneut versuchen“, und nach einem Speichern mit unklarem Ausgang
+    sagt die Oberfläche das und liest neu.
+  - **Ruhigeres Laden:** Verlauf und Verbindungen springen beim Laden nicht mehr.
+  - **Notbetrieb und leere Anlage:** Hinter „—“ steht keine Einheit mehr; ohne Räume behauptet die Oberfläche
+    vor der Antwort nichts über fehlende Rechte.
+  - **Barrierefreiheit:** Hilfe-Knöpfe stehen neben den Überschriften, gleich lautende Knöpfe nennen dem
+    Screenreader ihr Ziel, Akzentfarben heben sich im Dunkeln deutlicher ab.
+  - **Seiten laden auch bei belegter SQLite-Datei;** Datenbankarbeit im Hintergrund blockiert den Dienst nicht
+    mehr. **Beim Upgrade:** SQLite-Dateien laufen jetzt einheitlich im WAL-Betrieb mit `synchronous=FULL`.
+  - **Beim Upgrade:** Eine leere Markierungsmigration kennzeichnet diese Freigabe; am Schema ändert sich nichts.
+  - **Anlagenbild am Handy:** Fühler, Raum und Aktor stehen bei schmaler Fläche untereinander statt
+    rechts außer Sicht. Der Brückenstatus ist ein Hinweis statt einer Pille, und die gewählte
+    Darstellung (Diagramm/Liste) trägt Haken und Rand.
+  - **Wochenplan:** Kurze Zeitbereiche zeigen statt „N..“ die Temperatur („17°“); keine Beschriftung wird mehr
+    abgeschnitten, der Tooltip nennt auch die Temperatur.
+  - **Bediengeräte:** keine Typangaben wie „numeric“ mehr, Schrittweite mit Komma, mehr
+    Gerätefelder mit Alltagsnamen.
+    Der technische Feldname steht nur noch unter „Technische Details“; unbekannte Felder heißen
+    „Weiteres Gerätefeld“; bei K steht „1 K = 1 °C Unterschied“.
+
+- Keine neuen Add-on-Optionen, Ports oder Rechte. Upgrade-Hinweise:
+  - **SQLite läuft jetzt im WAL-Betrieb** (`synchronous=FULL`). Neben der Datenbankdatei unter
+    `/data` liegen dann `-wal`- und `-shm`-Dateien; sie gehören dazu. Wer die Datenbank von Hand
+    kopiert, stoppt vorher das Add-on und nimmt alle drei Dateien mit.
+  - In „Aus“ und im Notbetrieb werden Befehle von Kiosk, Wandgerät und MQTT abgewiesen –
+    Automationen darauf prüfen.
+  - Die Migration dieser Freigabe ist eine leere Markierung, am Schema ändert sich nichts.
+
+## 0.31.0
+
+- Verweist auf `thermoctl:0.31.0`. Neu in der Anwendung:
+
+  - **Deutsch statt Rohwerte:** Die Abzeichen unter „Verbindungen“ heißen „Läuft“, „Eingerichtet“,
+    „Ausgeschaltet“ oder „Nicht bereit“ statt `running`/`off`, und der Anlagenurlaub zeigt
+    `12.12.2026` statt `2026-12-12`.
+  - **Temperaturen je Modus:** Scheitert das Speichern teilweise, steht jetzt da, welcher Modus
+    gespeichert wurde und welcher nicht; das ungültige Feld ist kräftiger umrandet. Serverfehler ohne
+    Meldung heißen nirgends mehr „Internal Server Error“.
+
+- Keine neuen Add-on-Optionen, Ports oder Rechte. Upgrade-Hinweis: Die Datenbank bekommt beim
+  Start eine neue Spalte für den PI-Impulsschutz je Raum (Vorgabe aus, bestehende Räume regeln
+  wie bisher).
+
 ## 0.30.0
 
 - Verweist auf `thermoctl:0.30.0`. Neu in der Anwendung: externe Zigbee2MQTT-Quelle anbindbar,
