@@ -162,11 +162,6 @@ dieser Datei selbst ein: Das Add-on leitet dann beides nicht ab, `matter_port` g
 weiterhin. Der Ordner `/data/matter-bridge` enthält die Kopplungsschlüssel und gehört
 zum Add-on-Backup. Bei der Deinstallation wird er gelöscht.
 
-**Bekannter Fehler (seit 0.27.0, noch nicht behoben):** Mit SQLite bekommt ein neuer Raum
-die Nummer des zuvor gelöschten Raums mit der höchsten Nummer. Dessen Matter-Geräte und
-Apple-Home-Automationen wirken dann auf den neuen Raum. Entfernen Sie nach dem Löschen
-eines Raums seine Automationen in Apple Home, bevor Sie einen neuen Raum anlegen.
-
 Die Bridge verwendet eine Matter-Test-Hersteller-ID. Sie ist nicht zertifiziert
 und wurde bisher mit keinem echten Apple-Home-System geprüft.
 
