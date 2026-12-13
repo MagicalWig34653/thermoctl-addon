@@ -9,6 +9,17 @@ siehe das `CHANGELOG.md` im Hauptrepository (<https://github.com/MagicalWig34653
   `amd64`/`aarch64`, Ingress mit eigener Anmeldung, Optionen für Datenbank
   (SQLite/MariaDB), MQTT, Meross und Störungs-Webhook.
 
+## 0.34.0
+
+- Verweist auf `thermoctl:0.34.0`. Neu in der Anwendung:
+  - Gerätekarte am Handy: ganz im ersten Bildschirm, Suche und Legende hinter „Mehr“, größere Treffflächen am Touch.
+  - Bediengeräte: ohne gespeicherten Kanal steht die Verwendung auf „Nicht belegt“; Speichern erst mit gewählter
+    Verwendung.
+  - Wochenplan am Handy: „Neue Zeit anlegen“ direkt unter dem Wochenraster.
+  - Deaktivierte Primärknöpfe sind lesbar.
+- Beim Upgrade: keine neuen Optionen, Ports oder Rechte. Die einzige Migration ist eine leere
+  Markierungsmigration, am Schema ändert sich nichts.
+
 ## 0.33.0
 
 - Verweist auf `thermoctl:0.33.0`. Neu in der Anwendung:
