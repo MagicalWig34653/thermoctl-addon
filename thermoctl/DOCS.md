@@ -175,6 +175,13 @@ tut nichts.
 Optional. Ohne eingetragene Webhook-Adresse geht eine Störungsmeldung nur ins
 Add-on-Protokoll, nicht nach außen.
 
+**Ab der thermoctl-Version nach 0.34.0** richtest du den Empfänger in thermoctl selbst
+ein: „System & Betrieb → Meldungen“, Adresse (und falls nötig Token) speichern, dann
+„Testmeldung senden“. Die Add-on-Optionen `notify_webhook` und `notify_webhook_token`
+sind dann nur noch der **Startwert**: Sie gelten, bis auf dieser Seite etwas gespeichert
+oder gelöscht wurde. Danach ändert die Option nichts mehr. Bis einschließlich 0.34.0 sind
+die Add-on-Optionen der einzige Weg.
+
 ### Notbetrieb bei Sensorausfall
 
 Seit 0.11.0 ist der Notbetrieb für jede Zone automatisch aktiv: Ein Raum kann seit 0.22.0
