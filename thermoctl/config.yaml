@@ -125,6 +125,9 @@ schema:
   meross_password: "password?"
 
   # THERMOCTL_NOTIFY_WEBHOOK[_TOKEN]. Ohne Adresse geht die Stoerungsmeldung nur ins Log.
+  # Ab der thermoctl-Version nach 0.34.0 nur noch Startwert: Adresse und Token werden in
+  # thermoctl unter "System & Betrieb -> Meldungen" gesetzt; was dort gespeichert oder
+  # geloescht wurde, gilt, die Option wird dann nicht mehr beachtet.
   notify_webhook: "url?"
   notify_webhook_token: "password?"
 
