@@ -9,6 +9,20 @@ siehe das `CHANGELOG.md` im Hauptrepository (<https://github.com/MagicalWig34653
   `amd64`/`aarch64`, Ingress mit eigener Anmeldung, Optionen für Datenbank
   (SQLite/MariaDB), MQTT, Meross und Störungs-Webhook.
 
+## 0.35.0
+
+- Verweist auf `thermoctl:0.35.0`. Neu in der Anwendung:
+  - Empfänger der Störungsmeldungen unter „System & Betrieb → Meldungen“ einrichten, ändern und löschen.
+  - Zigbee-Geräte werden an der IEEE-Adresse erkannt: Umbenennen behält Raum und Verlauf; neue Hardware unter dem
+    Namen eines umbenannten Geräts bekommt einen eigenen Eintrag.
+  - Gelöschte Räume werden auch nach Ausfall oder Neustart bei Home Assistant abgemeldet.
+  - Ein MQTT-Befehl, der auf eine belegte Datenbank trifft, wird wiederholt statt verworfen.
+- Beim Upgrade: keine neuen Optionen, Ports oder Rechte. Zwei ergänzende Datenbankmigrationen laufen beim Start
+  (Meldungsempfänger, IEEE-Adresse).
+- `notify_webhook` und `notify_webhook_token` sind nur noch der Startwert: Sobald in der Oberfläche gespeichert oder
+  gelöscht wurde, gilt das dort Gespeicherte. Die Werte liegen dann in der Datenbank und in deren Backup.
+- Die Anwendung zeigt als Versionsnummer noch 0.34.0 an; das Abbild ist 0.35.0.
+
 ## 0.34.0
 
 - Verweist auf `thermoctl:0.34.0`. Neu in der Anwendung:
