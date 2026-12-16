@@ -175,7 +175,7 @@ tut nichts.
 Optional. Ohne eingetragene Webhook-Adresse geht eine Störungsmeldung nur ins
 Add-on-Protokoll, nicht nach außen.
 
-**Ab der thermoctl-Version nach 0.34.0** richtest du den Empfänger in thermoctl selbst
+**Ab 0.35.0** richtest du den Empfänger in thermoctl selbst
 ein: „System & Betrieb → Meldungen“, Adresse (und falls nötig Token) speichern, dann
 „Testmeldung senden“. Die Add-on-Optionen `notify_webhook` und `notify_webhook_token`
 sind dann nur noch der **Startwert**: Sie gelten, bis auf dieser Seite etwas gespeichert
