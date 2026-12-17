@@ -9,6 +9,18 @@ siehe das `CHANGELOG.md` im Hauptrepository (<https://github.com/MagicalWig34653
   `amd64`/`aarch64`, Ingress mit eigener Anmeldung, Optionen für Datenbank
   (SQLite/MariaDB), MQTT, Meross und Störungs-Webhook.
 
+## 0.36.0
+
+- Verweist auf `thermoctl:0.36.0`. Aufräum- und Absicherungsfreigabe; an der Bedienung ändert sich nichts. In der
+  Anwendung:
+  - `/healthz` meldet die Version, unter der das Abbild getaggt ist (0.35.0 nannte sich dort noch 0.34.0).
+  - Raumsuche und Zugriff auf die Einstellungszeile stehen je einmal in der Domäne; REST, Oberfläche, Wandtablett
+    und MCP benutzen dieselbe Regel, Antworten und Fehlermeldungen bleiben, wie sie waren.
+  - Leser für Altsystem-Daten und nur von Tests benutzte Funktionen sind entfernt.
+- Beim Upgrade: nichts zu tun. Keine neuen Optionen, Ports oder Rechte. Eine leere Markierungsmigration
+  (`f3a8c6d2b714`) läuft beim Start; am Datenbankschema ändert sich nichts.
+- Die Versionsnummer in der Anwendung stimmt ab dieser Fassung mit dem Abbild überein (0.36.0).
+
 ## 0.35.0
 
 - Verweist auf `thermoctl:0.35.0`. Neu in der Anwendung:
