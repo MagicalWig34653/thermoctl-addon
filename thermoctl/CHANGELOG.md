@@ -9,6 +9,15 @@ siehe das `CHANGELOG.md` im Hauptrepository (<https://github.com/MagicalWig34653
   `amd64`/`aarch64`, Ingress mit eigener Anmeldung, Optionen für Datenbank
   (SQLite/MariaDB), MQTT, Meross und Störungs-Webhook.
 
+## 0.37.0
+
+- Verweist auf `thermoctl:0.37.0`. In der Anwendung neu: Der Relaisverschleiß zeigt am Handy je Gerät eine Karte
+  und beim Laden Platzhalter; Fehler beim Versand einer Meldung stehen auf Deutsch mit nächstem Schritt da,
+  „Token entfernen“ fragt nach, und das Ziel heißt überall „Adresse“; am Handy beginnt der Datenfluss mit der Liste.
+- Beim Upgrade: Die Variablen `THERMOCTL_DB_POOL_SIZE`, `_MAX_OVERFLOW`, `_POOL_TIMEOUT` und `_POOL_RECYCLE` gibt
+  es nicht mehr (feste Werte 10, 20, 30 s, 1800 s). Wer eine davon im `env`-Feld gesetzt hat, kann sie entfernen;
+  sie wird ohne Fehlermeldung ignoriert. Sonst ist nichts zu tun: keine neuen Optionen, am Schema ändert sich nichts.
+
 ## 0.36.0
 
 - Verweist auf `thermoctl:0.36.0`. Aufräum- und Absicherungsfreigabe; an der Bedienung ändert sich nichts. In der
