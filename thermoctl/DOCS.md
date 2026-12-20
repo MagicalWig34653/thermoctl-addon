@@ -170,6 +170,12 @@ und wurde bisher mit keinem echten Apple-Home-System geprüft.
 Optional. Ohne E-Mail-Adresse und Passwort bleibt der Meross-Adapter unkonfiguriert und
 tut nichts.
 
+**Ab 0.38.0** richtest du das Konto in thermoctl selbst ein: „System & Betrieb → Verbindungen
+→ Zum Meross-Konto“. Die Add-on-Optionen `meross_email` und `meross_password` sind dann nur
+noch der **Startwert**: Sie gelten, bis auf dieser Seite etwas gespeichert oder gelöscht
+wurde. Danach ändern die Optionen nichts mehr. Bis einschließlich 0.37.0 sind die
+Add-on-Optionen der einzige Weg.
+
 ### Störungsbenachrichtigung
 
 Optional. Ohne eingetragene Webhook-Adresse geht eine Störungsmeldung nur ins

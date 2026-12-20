@@ -1,6 +1,6 @@
 ---
 name: thermoctl
-version: "0.37.0"
+version: "0.38.0"
 slug: thermoctl
 description: >-
   Sensorbasierte Heizungssteuerung mit Zeitplänen, eigener Anmeldung, REST-API
@@ -120,7 +120,9 @@ schema:
   matter_port: "port?"
 
   # THERMOCTL_MEROSS_*. Ohne diese Angaben meldet sich der Adapter als "nicht
-  # konfiguriert" und tut nichts.
+  # konfiguriert" und tut nichts. Ab 0.38.0 nur noch Startwert: Das Konto wird in thermoctl
+  # unter "System & Betrieb -> Verbindungen" gesetzt; was dort gespeichert oder geloescht
+  # wurde, gilt, die Option wird dann nicht mehr beachtet.
   meross_email: "str?"
   meross_password: "password?"
 

@@ -9,6 +9,15 @@ siehe das `CHANGELOG.md` im Hauptrepository (<https://github.com/MagicalWig34653
   `amd64`/`aarch64`, Ingress mit eigener Anmeldung, Optionen für Datenbank
   (SQLite/MariaDB), MQTT, Meross und Störungs-Webhook.
 
+## 0.38.0
+
+- Verweist auf `thermoctl:0.38.0`. In der Anwendung neu: Das Meross-Konto lässt sich unter „System & Betrieb →
+  Verbindungen“ setzen, ändern und löschen, mit Uhrzeit und Ergebnis der letzten Anmeldung. Am Telefon lassen sich
+  die Abschnitte der Übersicht als Liste umsortieren. Das Wandtablett zeigt im Notbetrieb keinen alten Messwert mehr.
+- Beim Upgrade: nichts zu tun. Die Optionen `meross_email` und `meross_password` sind nur noch der Startwert: Sobald
+  du auf der Seite etwas speicherst oder löschst, ändern sie nichts mehr. Keine neuen Optionen, Ports oder Rechte.
+  Die Migration `d3a9f1c7b5e2` (drei optionale Spalten) läuft beim Start.
+
 ## 0.37.0
 
 - Verweist auf `thermoctl:0.37.0`. In der Anwendung neu: Der Relaisverschleiß zeigt am Handy je Gerät eine Karte
