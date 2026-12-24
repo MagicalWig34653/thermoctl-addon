@@ -9,6 +9,13 @@ siehe das `CHANGELOG.md` im Hauptrepository (<https://github.com/MagicalWig34653
   `amd64`/`aarch64`, Ingress mit eigener Anmeldung, Optionen für Datenbank
   (SQLite/MariaDB), MQTT, Meross und Störungs-Webhook.
 
+## 0.38.1
+
+- Verweist auf `thermoctl:0.38.1`. In der Anwendung behoben: Bei einem Fehler sagt die Meross-Kachel, dass du die
+  Kontoangaben im Abschnitt „Meross-Konto“ unter den Verbindungen änderst; vorher stand dort nur „hier“.
+- Beim Upgrade: nichts zu tun. Keine neuen Optionen, Ports oder Rechte; am Schema ändert sich nichts (die leere
+  Migration `6a1e4c9d7b35` läuft beim Start von selbst).
+
 ## 0.38.0
 
 - Verweist auf `thermoctl:0.38.0`. In der Anwendung neu: Das Meross-Konto lässt sich unter „System & Betrieb →
