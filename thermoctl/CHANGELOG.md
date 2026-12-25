@@ -9,6 +9,16 @@ siehe das `CHANGELOG.md` im Hauptrepository (<https://github.com/MagicalWig34653
   `amd64`/`aarch64`, Ingress mit eigener Anmeldung, Optionen für Datenbank
   (SQLite/MariaDB), MQTT, Meross und Störungs-Webhook.
 
+## 0.39.0
+
+- Verweist auf `thermoctl:0.39.0`. In der Anwendung neu: erste Bausteine für Wasserzähler (Empfang über MQTT,
+  Tages- und Monatsverbräuche), noch ohne Oberfläche, REST und MCP. Ein gespeicherter Frostschutz von 0 °C steht
+  mit einem Hinweis auf der Raumseite, in REST und MCP.
+- Behoben: 0 °C als Frostschutz wird abgelehnt; Notbetrieb, wenn auch der Ersatzfühler ausfällt; keine Raumtemperatur
+  an Ventile, solange der Raum nach ihrer Messung regelt; ein unzulässiger Tastendruck verwirft keine Messwerte mehr.
+- Beim Upgrade: Die Datenbank bekommt beim Start fünf neue Tabellen, bestehende Daten bleiben unverändert. Keine neuen
+  Optionen, Ports oder Rechte. Wer 0 °C als Frostschutz einträgt, bekommt jetzt einen Hinweis statt einer Speicherung.
+
 ## 0.38.1
 
 - Verweist auf `thermoctl:0.38.1`. In der Anwendung behoben: Bei einem Fehler sagt die Meross-Kachel, dass du die
